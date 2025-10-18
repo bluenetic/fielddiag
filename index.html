@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldDiag • Beep & Symptom Lookup</title>
+  <meta name="description" content="Quickly map BIOS beep codes and symptoms (no display, no power) to likely hardware faults. Mobile‑friendly for onsite techs."/>
+    <!-- OG Meta Tags -->
+  <meta property="og:title" content="FieldDiag • Beep & Symptom Lookup" />
+  <meta property="og:description" content="A field diagnostics PWA for quick laptop triage (offline-friendly, installable)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://keithchiang.com/FieldDiag/" />
+  <meta property="og:image" content="https://keithchiang.com/FieldDiag/assets/og-image.png" />
+  <meta property="og:image:alt" content="Image of FieldDiag" />
+  <link rel="icon" href="./assets/og-image.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="flex">
+      <div class="chip"><a href="" style="text-decoration:none;color:inherit"><b>FieldDiag </b><span class="muted">v1.3</span></a></div>
+      <div class="chip">PWA‑ready</div>
+    </div>
+    <div class="chip"><a href="https://keithchiang.com/pwa" style="text-decoration:none;color:inherit">keithchiang.com</a></div>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <!-- LEFT: INPUTS -->
+      <section class="card" id="inputs">
+        <h2>Input</h2>
+        <p class="hint">Pick BIOS/vendor, tap the beep pattern, or choose a symptom. Works entirely client‑side.</p>
+
+        <label for="vendor">BIOS / Vendor</label>
+        <select id="vendor"></select>
+
+        <label>Beep Pattern</label>
+        <div class="row" id="beepPad">
+          <button class="btn" data-beep="short">Short</button>
+          <button class="btn" data-beep="long">Long</button>
+          <button class="btn ghost" id="backspace">⌫</button>
+          <button class="btn ghost" id="clear">Clear</button>
+        </div>
+        <div class="space"></div>
+        <div class="kbd" id="patternVis">(no pattern)</div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn small" data-quick="1 short">1 short</button>
+          <button class="btn small" data-quick="2 short">2 short</button>
+          <button class="btn small" data-quick="3 short">3 short</button>
+          <button class="btn small" data-quick="1 long 2 short">1 long 2 short</button>
+          <button class="btn small" data-quick="2 long 2 short">2 long 2 short</button>
+          <button class="btn small" data-quick="continuous">continuous</button>
+        </div>
+
+        <label style="margin-top:12px">Symptom</label>
+        <div class="row" id="symptoms"></div>
+
+        <div class="divider"></div>
+        <div class="row">
+          <button class="btn primary" id="diagnose">Show Diagnoses</button>
+          <button class="btn" id="savePref">Save defaults</button>
+          <button class="btn ghost" id="resetData">Reset data</button>
+        </div>
+
+        <p class="disclaimer">⚠️ Beep code meanings vary by BIOS revision and model. Use as a guide; confirm with the unit’s service manual.</p>
+      </section>
+
+      <!-- RIGHT: RESULTS -->
+      <section class="card" id="results">
+        <h2>Results</h2>
+        <p class="hint">Matches are scored by pattern, vendor, and symptom overlap. Highest first.</p>
+        <div id="list"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:12px">
+      <h2>Add / Edit Mapping (local only)</h2>
+      <p class="hint">Create custom mappings for your fleet. Stored in your browser.</p>
+      <div class="row">
+        <input id="mVendor" type="text" placeholder="Vendor e.g., HP, AMI, Dell" />
+        <input id="mCode" type="text" placeholder="Beep code e.g., 1 long 2 short or 1-3-3" />
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="mCauses" type="text" placeholder="Likely causes (comma‑separated)" />
+        <input id="mActions" type="text" placeholder="Actions to try (comma‑separated)" />
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="mSymptoms" type="text" placeholder="Related symptoms (comma‑separated)" />
+        <button class="btn" id="addMap">Add mapping</button>
+        <button class="btn ghost" id="exportMap">Export JSON</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+        <button class="btn ghost" id="importMap">Import JSON</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <input class="grow" type="text" id="quickSearch" placeholder="Quick search e.g., GPU, RAM, 1 long 2 short" />
+    <button class="btn" id="clearSearch">Clear</button>
+    <span class="muted" style="margin-left:auto">© 2025 FieldDiag</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
